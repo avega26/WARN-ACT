@@ -1,0 +1,69 @@
+{
+  "last_updated": "2026-02-26T00:00:00Z",
+  "source": "https://www.pa.gov/agencies/dli/programs-services/workforce-development-home/warn-requirements/warn-notices",
+  "notices": [
+    {
+      "noticeDate": "2025-11-15",
+      "business": "Rite Aid",
+      "businessUrl": "https://www.riteaid.com",
+      "county": "Cumberland",
+      "workers": 92,
+      "type": "Layoff",
+      "details": "Distribution staffing reduction"
+    },
+    {
+      "noticeDate": "2025-12-06",
+      "business": "UPMC",
+      "businessUrl": "https://www.upmc.com",
+      "county": "Allegheny",
+      "workers": 115,
+      "type": "Layoff",
+      "details": "Administrative restructuring"
+    },
+    {
+      "noticeDate": "2025-12-20",
+      "business": "FedEx",
+      "businessUrl": "https://www.fedex.com",
+      "county": "Lehigh",
+      "workers": 61,
+      "type": "Layoff",
+      "details": "Regional warehouse changes"
+    },
+    {
+      "noticeDate": "2026-01-09",
+      "business": "Walmart",
+      "businessUrl": "https://www.walmart.com",
+      "county": "Luzerne",
+      "workers": 84,
+      "type": "Layoff",
+      "details": "Store support consolidation"
+    },
+    {
+      "noticeDate": "2026-01-29",
+      "business": "Giant Eagle",
+      "businessUrl": "https://www.gianteagle.com",
+      "county": "Westmoreland",
+      "workers": 57,
+      "type": "Layoff",
+      "details": "Facility modernization"
+    },
+    {
+      "noticeDate": "2026-02-11",
+      "business": "Aramark",
+      "businessUrl": "https://www.aramark.com",
+      "county": "Philadelphia",
+      "workers": 126,
+      "type": "Plant Closure",
+      "details": "Contract closure"
+    },
+    {
+      "noticeDate": "2026-02-23",
+      "business": "Comcast",
+      "businessUrl": "https://corporate.comcast.com",
+      "county": "Montgomery",
+      "workers": 73,
+      "type": "Layoff",
+      "details": "Team realignment"
+    }
+  ]
+}

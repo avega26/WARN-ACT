@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PA WARN Support Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20260226-16" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="hero" role="banner">
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <div class="site-lang">
+          <label for="site-language" id="site-language-label">Site language</label>
+          <select id="site-language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="zh">中文</option>
+          </select>
+        </div>
+        <p id="hero-eyebrow" class="eyebrow">Commonwealth of Pennsylvania Pilot (Mock)</p>
+        <h1 id="hero-title">WARN Notice & Unemployment Support Dashboard</h1>
+        <p id="hero-lead" class="lead">
+          A centralized, accessible place for Pennsylvanians impacted by layoffs to review WARN notices,
+          connect to unemployment support, and find next steps quickly.
+        </p>
+        <div class="hero__actions">
+          <a id="hero-btn-warn" class="btn btn--gold" href="#warn">View WARN Notices</a>
+          <a id="hero-btn-help" class="btn btn--outline" href="#resources">Get Help Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container" tabindex="-1">
+      <section class="card card--resource" aria-labelledby="resource-title" id="resources">
+        <h2 id="resource-title">Immediate Resources</h2>
+        <div class="resource-grid">
+          <article class="resource-item">
+            <h3 id="resource-tax-title">Working Pennsylvanians Tax Credit</h3>
+            <p id="resource-tax-copy">Check eligibility and apply for tax relief if your income has changed.</p>
+            <div class="stacked-actions">
+              <a
+                id="resource-tax-link"
+                href="https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open Tax Credit Resource</a
+              >
+              <button id="open-tax" class="inline-btn" type="button">Open Tax Credit Calculator</button>
+            </div>
+          </article>
+
+          <article class="resource-item">
+            <h3 id="resource-claim-title">File an Unemployment Claim</h3>
+            <p id="resource-claim-copy">Start a claim through Pennsylvania's unemployment compensation system.</p>
+            <a
+              id="resource-claim-link"
+              href="https://benefits.uc.pa.gov/vosnet/default.aspx"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Open Claims Portal</a
+            >
+          </article>
+
+          <article class="resource-item">
+            <h3 id="resource-faq-title">Unemployment Filing FAQs</h3>
+            <p id="resource-faq-copy">Open the FAQ viewer in this site and switch languages.</p>
+            <button id="open-faq" class="inline-btn" type="button">Open FAQ Pop-up</button>
+          </article>
+
+          <article class="resource-item">
+            <h3 id="resource-federal-title">Federal Unemployment Programs</h3>
+            <p id="resource-federal-copy">Review federal unemployment programs and updates from Pennsylvania.</p>
+            <a
+              id="resource-federal-link"
+              href="https://www.pa.gov/agencies/dli/programs-services/unemployment/federal-programs"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Open Federal Programs</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section class="card" id="warn" aria-labelledby="warn-title">
+        <div class="section-head">
+          <div>
+            <h2 id="warn-title">WARN Notices</h2>
+            <p id="warn-last-updated" class="section-copy"></p>
+          </div>
+          <a
+            id="warn-source-link"
+            class="source-link"
+            href="https://www.pa.gov/agencies/dli/programs-services/workforce-development-home/warn-requirements/warn-notices"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Official WARN Notices Source</a
+          >
+        </div>
+
+        <p id="warn-copy" class="section-copy">Filter by keyword, date range, and month. Results are grouped by month.</p>
+
+        <div class="toolbar" role="group" aria-label="Filter WARN notices">
+          <label id="label-search" for="search">Search</label>
+          <input id="search" type="search" placeholder="Company, county, or reason" />
+
+          <label id="label-start-date" for="start-date">From</label>
+          <input id="start-date" type="date" />
+
+          <label id="label-end-date" for="end-date">To</label>
+          <input id="end-date" type="date" />
+
+          <label id="label-month-filter" for="month-filter">Month</label>
+          <select id="month-filter">
+            <option value="all">All months</option>
+          </select>
+
+          <label id="label-sort" for="sort">Sort by date</label>
+          <select id="sort">
+            <option value="desc">Newest first</option>
+            <option value="asc">Oldest first</option>
+          </select>
+        </div>
+
+        <div id="warn-groups" class="warn-groups" aria-live="polite"></div>
+      </section>
+
+      <section class="card" id="county-support" aria-labelledby="county-support-title">
+        <div class="section-head">
+          <h2 id="county-support-title">County Support & Live Handoff</h2>
+          <span id="county-support-badge" class="badge">Human Help</span>
+        </div>
+        <p id="county-support-copy" class="section-copy">Find local support by county, then connect to a real office or official channel.</p>
+
+        <div class="county-controls">
+          <label id="label-county-select" for="county-select">Select county</label>
+          <select id="county-select"></select>
+        </div>
+
+        <div class="support-grid">
+          <article class="support-card">
+            <h3 id="support-office-name">CareerLink Office</h3>
+            <p id="support-address"></p>
+            <p id="support-hours"></p>
+            <div class="stacked-actions">
+              <a id="support-map-link" href="#" target="_blank" rel="noopener noreferrer">Open Map Directions</a>
+              <a id="support-phone-link" href="#">Call Local Office</a>
+            </div>
+          </article>
+
+          <article class="support-card">
+            <h3 id="live-handoff-title">Live Handoff Options</h3>
+            <p id="live-handoff-copy">Need direct help? Use official contact channels.</p>
+            <div class="stacked-actions">
+              <a id="live-handoff-claims" href="https://benefits.uc.pa.gov/vosnet/default.aspx" target="_blank" rel="noopener noreferrer">Open Claims Portal</a>
+              <a id="live-handoff-faq" href="https://www.pa.gov/agencies/dli/resources/for-claimants-workers/benefits-information/using-the-uc-system/claimant-faqs/filing-for-unemployment-compensation-faqs" target="_blank" rel="noopener noreferrer">UC FAQ / Contact Guidance</a>
+              <a id="support-appointment-link" href="#" target="_blank" rel="noopener noreferrer">Book/Find In-Person Help</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" id="weekly-reminder" aria-labelledby="reminder-title">
+        <div class="section-head">
+          <h2 id="reminder-title">Weekly Certification Reminder</h2>
+          <span id="reminder-badge" class="badge">Optional</span>
+        </div>
+        <p id="reminder-copy" class="section-copy">
+          Set a weekly reminder to submit your UC certification. Reminders are stored only in this browser.
+        </p>
+        <form id="reminder-form" class="reminder-form">
+          <div class="reminder-field">
+            <label id="label-reminder-day" for="reminder-day">Reminder day</label>
+            <select id="reminder-day">
+              <option value="0">Sunday</option>
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+            </select>
+          </div>
+
+          <div class="reminder-field">
+            <label id="label-reminder-time" for="reminder-time">Reminder time</label>
+            <input id="reminder-time" type="time" value="09:00" />
+          </div>
+
+          <div class="reminder-field">
+            <label id="label-reminder-enabled" for="reminder-enabled">Enable reminder</label>
+            <select id="reminder-enabled">
+              <option value="on">On</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+
+          <div class="reminder-field">
+            <label id="label-reminder-notify" for="reminder-notify">Browser notification</label>
+            <select id="reminder-notify">
+              <option value="off">Off</option>
+              <option value="on">On</option>
+            </select>
+          </div>
+
+          <button id="reminder-save" class="inline-btn reminder-submit" type="submit">Save Reminder</button>
+        </form>
+        <p id="reminder-status" class="section-copy" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <section id="cert-alert" class="cert-alert" aria-live="assertive" hidden>
+      <p id="cert-alert-text">Weekly certification reminder</p>
+      <div class="cert-alert-actions">
+        <a id="cert-alert-claims" href="https://benefits.uc.pa.gov/vosnet/default.aspx" target="_blank" rel="noopener noreferrer">Open Claims Portal</a>
+        <button id="cert-mark-done" type="button" class="inline-btn inline-btn--light">Mark done this week</button>
+        <button id="cert-dismiss" type="button" class="inline-btn inline-btn--light">Dismiss</button>
+      </div>
+    </section>
+
+    <button id="chat-toggle" class="chat-toggle" aria-haspopup="dialog" aria-controls="chat-modal" aria-expanded="false">
+      Ask PA Assistant
+    </button>
+
+    <section id="chat-modal" class="chat-modal" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+      <header class="chat-head">
+        <h2 id="chat-title">PA Support Assistant (Safe Pilot)</h2>
+        <button id="chat-close" aria-label="Close assistant">×</button>
+      </header>
+      <p class="chat-note">
+        Free, local assistant: your messages stay in this browser session. It uses trusted PA guidance links and is not legal advice.
+      </p>
+      <div class="chat-lang-row">
+        <span class="chat-lang-label">Assistant language</span>
+        <div class="lang-toggle" role="tablist" aria-label="Assistant language">
+          <button class="lang-btn is-active" data-chat-lang="en" role="tab" aria-selected="true">English</button>
+          <button class="lang-btn" data-chat-lang="es" role="tab" aria-selected="false">Español</button>
+          <button class="lang-btn" data-chat-lang="zh" role="tab" aria-selected="false">中文</button>
+        </div>
+      </div>
+      <div class="chat-suggestions" id="chat-suggestions"></div>
+      <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <label for="chat-input" class="sr-only">Ask a question</label>
+        <input id="chat-input" type="text" placeholder="What documents should I get for my unemployment claim?" required />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <section id="faq-modal" class="sheet-modal" role="dialog" aria-modal="false" aria-labelledby="faq-modal-title" hidden>
+      <header class="sheet-head">
+        <h2 id="faq-modal-title">Unemployment Filing FAQs</h2>
+        <button id="faq-close" aria-label="Close FAQs">×</button>
+      </header>
+
+      <div class="sheet-body">
+        <div class="sheet-top-row">
+          <p id="faq-description" class="section-copy">
+            Common filing questions to help you get started quickly.
+          </p>
+          <div class="lang-toggle" role="tablist" aria-label="FAQ language">
+            <button class="lang-btn is-active" data-lang="en" role="tab" aria-selected="true">English</button>
+            <button class="lang-btn" data-lang="es" role="tab" aria-selected="false">Español</button>
+            <button class="lang-btn" data-lang="zh" role="tab" aria-selected="false">中文</button>
+          </div>
+        </div>
+        <div class="faq-controls">
+          <label class="sr-only" for="faq-search">Search FAQs</label>
+          <input id="faq-search" type="search" placeholder="Search questions" />
+          <button class="inline-btn inline-btn--light" type="button" id="faq-expand-all">Expand all</button>
+          <button class="inline-btn inline-btn--light" type="button" id="faq-collapse-all">Collapse all</button>
+        </div>
+        <div id="faq-list" class="faq-list" aria-live="polite"></div>
+      </div>
+
+      <footer class="sheet-foot">
+        <a
+          href="https://www.pa.gov/agencies/dli/resources/for-claimants-workers/benefits-information/using-the-uc-system/claimant-faqs/filing-for-unemployment-compensation-faqs"
+          target="_blank"
+          rel="noopener noreferrer"
+          >View Official FAQ Source</a
+        >
+      </footer>
+    </section>
+
+    <section id="tax-modal" class="sheet-modal sheet-modal--narrow" role="dialog" aria-modal="false" aria-labelledby="tax-modal-title" hidden>
+      <header class="sheet-head">
+        <h2 id="tax-modal-title">Working Pennsylvanians Tax Credit Calculator</h2>
+        <button id="tax-close" aria-label="Close tax calculator">×</button>
+      </header>
+      <div class="sheet-body">
+        <p class="section-copy">
+          This pilot calculator is based on Pennsylvania guidance: estimated state credit equals 10% of your federal Earned Income Tax Credit (EITC), up to $805.
+        </p>
+        <form id="tax-form" class="tax-form">
+          <label for="tax-status">Filing status</label>
+          <select id="tax-status" required>
+            <option value="single">Single / Head of Household</option>
+            <option value="joint">Married Filing Jointly</option>
+          </select>
+
+          <label for="tax-dependents">Qualifying children</label>
+          <select id="tax-dependents" required>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3+</option>
+          </select>
+
+          <label for="tax-income">Estimated annual earned income ($)</label>
+          <input id="tax-income" type="number" min="0" step="1" placeholder="32000" required />
+
+          <label for="federal-eitc">Federal EITC amount from your tax return ($, optional)</label>
+          <input id="federal-eitc" type="number" min="0" step="1" placeholder="Enter if known for exact estimate" />
+
+          <button class="inline-btn" type="submit">Calculate Estimate</button>
+        </form>
+
+        <div id="tax-result" class="tax-result" aria-live="polite"></div>
+      </div>
+      <footer class="sheet-foot">
+        <a
+          href="https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit"
+          target="_blank"
+          rel="noopener noreferrer"
+          >View Official Tax Credit Guidance</a
+        >
+      </footer>
+    </section>
+
+    <script src="app.js?v=20260226-16"></script>
+  </body>
+</html>
